@@ -28,7 +28,7 @@ Render each frame as a pure function of its index. Use integer cycles over the l
 
 ## Inspect, refine and export
 
-Run the tools with paths relative to the skill directory or use absolute paths. Run only trusted scene files because they execute Node code. Write outputs to the user's project.
+Use Node.js 22.15 or newer. The --scale option enlarges the GIF, keeping the PNG at native resolution. Run the tools with paths relative to the skill directory or use absolute paths. Run only trusted scene files because they execute Node code. Write outputs to the user's project.
 
 ```sh
 node scripts/review.cjs examples/lighthouse.cjs review.png

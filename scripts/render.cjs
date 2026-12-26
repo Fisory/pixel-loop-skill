@@ -58,12 +58,19 @@ function collect(scene, scale, video) {
       width * height * Math.max(scale, video) ** 2 > 16 * 1024 * 1024) {
     throw new Error('Reduce the frame count, dimensions or magnification to fit the in-memory renderer')
   }
-  colorTable(scene.palette)
-  const palette = scene.palette.slice()
+  const original = scene.palette
+  colorTable(original)
+  const palette = original.slice()
   if (typeof render !== 'function') throw new Error('The scene must export render(i)')
   const images = []
   for (let i = 0; i <= frames; i++) {
     const pixels = render.call(scene, i)
+    // A single global palette is used for every frame, including the loop check.
+    const current = scene.palette
+    if (!Array.isArray(current) || current.length !== palette.length ||
+        palette.some((hex, index) => current[index] !== hex)) {
+      throw new Error(`Palette changed at frame ${i}. Keep the same palette and animate pixel indices.`)
+    }
     if (!(pixels instanceof Uint8Array) || pixels.length !== width * height) {
       throw new Error(`Frame ${i} must return Uint8Array(${width * height})`)
     }

@@ -115,6 +115,9 @@ try {
     [source.replace('i % 12', 'i % 13'), /Loop mismatch/],
     [source.replace('buf.fill(0)', 'buf.fill(3)'), /Palette index/],
     [source.replace('#000000', 'blue'), /rrggbb/],
+    [source.replace('return buf', 'if (i === 0) this.palette = this.palette.slice().reverse()\nreturn buf'), /Palette changed at frame 0/],
+    [source.replace('return buf', 'if (i === 5) this.palette[1] = "#12abcd"\nreturn buf'), /Palette changed at frame 5/],
+    [source.replace('return buf', 'if (i === 12) this.palette.push("#ffffff")\nreturn buf'), /Palette changed at frame 12/],
     [source.replace('9 * 5', '8 * 5'), /Uint8Array/]
   ]) {
     fs.writeFileSync(scene, badScene)
