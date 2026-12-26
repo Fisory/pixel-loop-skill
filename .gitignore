@@ -1,0 +1,8 @@
+out/
+video/
+node_modules/
+review.png
+.DS_Store
+Thumbs.db
+*.log
+.env*
